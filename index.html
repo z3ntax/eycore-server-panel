@@ -1,13 +1,179 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b10" />
-    <title>Eycore | Server Panel</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eycore Server Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <div>
+          <h2>EYCORE</h2>
+          <span>SERVER PANEL</span>
+        </div>
+      </div>
+
+      <div class="server-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>FiveM Server</strong>
+          <small>Waiting for connection</small>
+        </div>
+      </div>
+
+      <p class="menu-label">MAIN MENU</p>
+      <nav>
+        <a class="active" href="#" data-page="dashboard">▦ Dashboard</a>
+        <a href="#" data-page="players">♙ Players</a>
+        <a href="#" data-page="console">⌨ Live Console</a>
+        <a href="#" data-page="resources">▤ Resources</a>
+        <a href="#" data-page="whitelist">✓ Whitelist</a>
+        <a href="#" data-page="bans">⊘ Bans</a>
+        <a href="#" data-page="admins">♟ Admins</a>
+        <a href="#" data-page="settings">⚙ Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>EYCORE DEVELOPMENT</span>
+        <small>Version 1.0.0</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p>Welcome to Eycore Server Panel</p>
+        </div>
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Panel account</small>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="notice">
+          <strong>Panel not connected</strong>
+          <span>Connect the Render backend and FiveM resource to access live server data.</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>SERVER STATUS</span>
+            <h2 class="muted">Offline</h2>
+            <small>Awaiting connection</small>
+          </article>
+          <article class="stat-card">
+            <span>PLAYERS ONLINE</span>
+            <h2>--</h2>
+            <small>Live player count</small>
+          </article>
+          <article class="stat-card">
+            <span>RESOURCES</span>
+            <h2>--</h2>
+            <small>Loaded resources</small>
+          </article>
+          <article class="stat-card">
+            <span>SERVER UPTIME</span>
+            <h2>--</h2>
+            <small>Current uptime</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel-card">
+            <h3>Server Overview</h3>
+            <p class="empty-state">Live server information will appear here after connection.</p>
+          </article>
+          <article class="panel-card">
+            <h3>Recent Activity</h3>
+            <p class="empty-state">No activity available yet.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="players" class="page">
+        <div class="panel-card">
+          <h3>Player List</h3>
+          <p class="empty-state">Player data will appear when the FiveM server is connected.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>PLAYER</th><th>IDENTIFIER</th>
+                  <th>IP ADDRESS</th><th>PING</th><th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6">No live player data</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <small class="hint">IP addresses will only be available to authorized administrators.</small>
+        </div>
+      </section>
+
+      <section id="console" class="page">
+        <div class="panel-card">
+          <h3>Live Console</h3>
+          <div class="console-output" id="console-output">
+            <p>Eycore Console — waiting for backend connection...</p>
+          </div>
+          <form id="console-form" class="console-form">
+            <input id="console-input" placeholder="Enter server command..." autocomplete="off">
+            <button type="submit">SEND</button>
+          </form>
+          <small class="hint">Console commands are disabled until secure backend connection is configured.</small>
+        </div>
+      </section>
+
+      <section id="resources" class="page">
+        <div class="panel-card">
+          <h3>Resource Manager</h3>
+          <p class="empty-state">Resource information will appear after connection.</p>
+        </div>
+      </section>
+
+      <section id="whitelist" class="page">
+        <div class="panel-card">
+          <h3>Whitelist Management</h3>
+          <p class="empty-state">Whitelist management will be available after backend connection.</p>
+        </div>
+      </section>
+
+      <section id="bans" class="page">
+        <div class="panel-card">
+          <h3>Ban Management</h3>
+          <p class="empty-state">Ban records will appear after backend connection.</p>
+        </div>
+      </section>
+
+      <section id="admins" class="page">
+        <div class="panel-card">
+          <h3>Admin Management</h3>
+          <p class="empty-state">Administrator accounts and permissions will appear here.</p>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="panel-card">
+          <h3>Panel Settings</h3>
+          <p class="empty-state">Backend URL, security and panel settings will be configured here.</p>
+        </div>
+      </section>
+
+      <footer>© 2026 Eycore Development. All rights reserved.</footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
